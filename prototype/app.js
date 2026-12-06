@@ -21,86 +21,131 @@ const ROLE_META = {
   }
 };
 
-const state = {
-  role: "usuario",
-  selectedId: null,
-  reports: [
-    {
-      id: 1,
-      title: "Luminaria apagada en esquina del Parque Central",
-      category: "Alumbrado",
-      location: "Calle Las Flores esq. Blvd. Central",
-      urgency: "Alta",
-      status: "En proceso",
-      description:
-        "La lámpara del poste #14 lleva cuatro noches sin encender. Dificulta el paso seguro de familias y adultos mayores.",
-      photo: "Foto adjunta: poste14_noche.jpg",
-      author: "Vecina Laura M.",
-      supports: 14,
-      supportedByMe: false,
-      techNote: "Cuadrilla de alumbrado programada para reemplazo de fotocelda.",
-      x: 34,
-      y: 66
-    },
-    {
-      id: 2,
-      title: "Bache profundo frente a Escuela Primaria",
-      category: "Baches",
-      location: "Av. Reforma Norte #210",
-      urgency: "Alta",
-      status: "En revisión",
-      description:
-        "Con las lluvias recientes se abrió un bache amplio en el carril derecho; ya provocó ponchaduras y frenados bruscos.",
-      photo: "Foto adjunta: bache_reforma.jpg",
-      author: "Comité Escolar",
-      supports: 22,
-      supportedByMe: false,
-      techNote: "En validación por Obras Públicas para bacheo en frío.",
-      x: 24,
-      y: 28
-    },
-    {
-      id: 3,
-      title: "Fuga de agua limpia en toma domiciliaria",
-      category: "Agua",
-      location: "Calle Nogales #48",
-      urgency: "Media",
-      status: "Resuelto",
-      description:
-        "Se filtraba agua constantemente hacia la banqueta desde la caja de registro exterior.",
-      photo: "Foto adjunta: fuga_nogales.jpg",
-      author: "Vecino Carlos R.",
-      supports: 9,
-      supportedByMe: false,
-      techNote: "Reparación concluida por cuadrilla de agua potable; se adjuntó evidencia de sello nuevo.",
-      x: 72,
-      y: 48
-    },
-    {
-      id: 4,
-      title: "Acumulación de basura en esquina de mercado local",
-      category: "Basura",
-      location: "Calle Las Flores y Calle Nogales",
-      urgency: "Media",
-      status: "Recibido",
-      description:
-        "Se dejaron bolsas fuera del horario de recolección; se solicita apoyo para retiro y recordatorio vecinal de horarios.",
-      photo: "Foto adjunta: esquina_residuos.jpg",
-      author: "Tienda La Esperanza",
-      supports: 6,
-      supportedByMe: false,
-      techNote: "Pendiente de validación por Moderador y programación de ruta.",
-      x: 72,
-      y: 69
+const STORAGE_KEY = "vecired_prototype_state_v1";
+
+const DEFAULT_REPORTS = [
+  {
+    id: 1,
+    title: "Luminaria apagada en esquina del Parque Central",
+    category: "Alumbrado",
+    location: "Calle Las Flores esq. Blvd. Central",
+    urgency: "Alta",
+    status: "En proceso",
+    description:
+      "La lámpara del poste #14 lleva cuatro noches sin encender. Dificulta el paso seguro de familias y adultos mayores.",
+    photo: "Foto adjunta: poste14_noche.jpg",
+    author: "Vecina Laura M.",
+    supports: 14,
+    supportedByMe: false,
+    techNote: "Cuadrilla de alumbrado programada para reemplazo de fotocelda.",
+    x: 34,
+    y: 66
+  },
+  {
+    id: 2,
+    title: "Bache profundo frente a Escuela Primaria",
+    category: "Baches",
+    location: "Av. Reforma Norte #210",
+    urgency: "Alta",
+    status: "En revisión",
+    description:
+      "Con las lluvias recientes se abrió un bache amplio en el carril derecho; ya provocó ponchaduras y frenados bruscos.",
+    photo: "Foto adjunta: bache_reforma.jpg",
+    author: "Comité Escolar",
+    supports: 22,
+    supportedByMe: false,
+    techNote: "En validación por Obras Públicas para bacheo en frío.",
+    x: 24,
+    y: 28
+  },
+  {
+    id: 3,
+    title: "Fuga de agua limpia en toma domiciliaria",
+    category: "Agua",
+    location: "Calle Nogales #48",
+    urgency: "Media",
+    status: "Resuelto",
+    description:
+      "Se filtraba agua constantemente hacia la banqueta desde la caja de registro exterior.",
+    photo: "Foto adjunta: fuga_nogales.jpg",
+    author: "Vecino Carlos R.",
+    supports: 9,
+    supportedByMe: false,
+    techNote: "Reparación concluida por cuadrilla de agua potable; se adjuntó evidencia de sello nuevo.",
+    x: 72,
+    y: 48
+  },
+  {
+    id: 4,
+    title: "Acumulación de basura en esquina de mercado local",
+    category: "Basura",
+    location: "Calle Las Flores y Calle Nogales",
+    urgency: "Media",
+    status: "Recibido",
+    description:
+      "Se dejaron bolsas fuera del horario de recolección; se solicita apoyo para retiro y recordatorio vecinal de horarios.",
+    photo: "Foto adjunta: esquina_residuos.jpg",
+    author: "Tienda La Esperanza",
+    supports: 6,
+    supportedByMe: false,
+    techNote: "Pendiente de validación por Moderador y programación de ruta.",
+    x: 72,
+    y: 69
+  }
+];
+
+const DEFAULT_AUDIT_LOG = [
+  "Hace 1 h · [Supervisor] Actualizó reporte #3 a 'Resuelto' con evidencia de reparación.",
+  "Hace 3 h · [Moderador] Aprobó reporte #2 por cumplir normas de privacidad y lenguaje respetuoso.",
+  "Ayer · [Supervisor] Cambió reporte #1 a 'En proceso' y asignó cuadrilla de alumbrado.",
+  "Ayer · [Administrador] Verificó bitácora semanal del Comité Vecinal sin incidentes."
+];
+
+function createDefaultState() {
+  return {
+    role: "usuario",
+    selectedId: null,
+    reports: DEFAULT_REPORTS.map((r) => ({ ...r })),
+    auditLog: [...DEFAULT_AUDIT_LOG]
+  };
+}
+
+function loadState() {
+  const fallback = createDefaultState();
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.reports) || !Array.isArray(parsed.auditLog)) {
+      return fallback;
     }
-  ],
-  auditLog: [
-    "Hace 1 h · [Supervisor] Actualizó reporte #3 a 'Resuelto' con evidencia de reparación.",
-    "Hace 3 h · [Moderador] Aprobó reporte #2 por cumplir normas de privacidad y lenguaje respetuoso.",
-    "Ayer · [Supervisor] Cambió reporte #1 a 'En proceso' y asignó cuadrilla de alumbrado.",
-    "Ayer · [Administrador] Verificó bitácora semanal del Comité Vecinal sin incidentes."
-  ]
-};
+    return {
+      role: ROLE_META[parsed.role] ? parsed.role : "usuario",
+      selectedId: null,
+      reports: parsed.reports,
+      auditLog: parsed.auditLog
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        role: state.role,
+        reports: state.reports,
+        auditLog: state.auditLog
+      })
+    );
+  } catch {
+    // Ignorar si el navegador bloquea localStorage en modo privado estricto
+  }
+}
+
+const state = loadState();
 
 const els = {
   roleSelect: document.getElementById("roleSelect"),
@@ -116,8 +161,18 @@ const els = {
   filterSearch: document.getElementById("filterSearch"),
   reportForm: document.getElementById("reportForm"),
   auditLogList: document.getElementById("auditLogList"),
+  resetDemoBtn: document.getElementById("resetDemoBtn"),
   toast: document.getElementById("toast")
 };
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 function showToast(msg) {
   els.toast.textContent = msg;
@@ -128,7 +183,13 @@ function showToast(msg) {
 function addAudit(actorRole, text) {
   const now = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
   state.auditLog.unshift(`${now} · [${actorRole}] ${text}`);
+  saveState();
   renderAudit();
+}
+
+function persistAndRender() {
+  saveState();
+  renderAll();
 }
 
 function updateRoleUI() {
@@ -215,20 +276,20 @@ function renderReports(list) {
 
     card.innerHTML = `
       <div class="report-top">
-        <h3 class="report-title">#${r.id} · ${r.title}</h3>
+        <h3 class="report-title">#${r.id} · ${escapeHtml(r.title)}</h3>
         <div class="badges-row">
-          <span class="badge">${r.category}</span>
-          <span class="badge status-${r.status}">${r.status}</span>
+          <span class="badge">${escapeHtml(r.category)}</span>
+          <span class="badge status-${escapeHtml(r.status)}">${escapeHtml(r.status)}</span>
         </div>
       </div>
       <div class="report-meta">
-        <span>Ubicación: <strong>${r.location}</strong></span>
-        <span>Urgencia: <strong>${r.urgency}</strong></span>
-        <span>Autor: ${r.author}</span>
-        <span>${r.photo}</span>
+        <span>Ubicación: <strong>${escapeHtml(r.location)}</strong></span>
+        <span>Urgencia: <strong>${escapeHtml(r.urgency)}</strong></span>
+        <span>Autor: ${escapeHtml(r.author)}</span>
+        <span>${escapeHtml(r.photo)}</span>
       </div>
-      <p>${r.description}</p>
-      <div class="tech-note"><strong>Seguimiento:</strong> ${r.techNote}</div>
+      <p>${escapeHtml(r.description)}</p>
+      <div class="tech-note"><strong>Seguimiento:</strong> ${escapeHtml(r.techNote)}</div>
       <div class="report-actions" data-id="${r.id}"></div>
     `;
 
@@ -242,7 +303,7 @@ function renderReports(list) {
         r.supportedByMe = !r.supportedByMe;
         r.supports += r.supportedByMe ? 1 : -1;
         showToast(r.supportedByMe ? "Sumaste tu apoyo al reporte." : "Retiraste tu confirmación.");
-        renderAll();
+        persistAndRender();
       };
       actionsEl.appendChild(supBtn);
     } else {
@@ -260,7 +321,7 @@ function renderReports(list) {
         r.status = "En revisión";
         addAudit(ROLE_META[state.role].label.split(" ")[0], `Validó el reporte #${r.id} conforme al reglamento.`);
         showToast(`Reporte #${r.id} validado.`);
-        renderAll();
+        persistAndRender();
       };
       actionsEl.appendChild(approveBtn);
 
@@ -273,7 +334,7 @@ function renderReports(list) {
           r.techNote = "Publicación ocultada temporalmente por Moderación (revisión de normas o duplicidad).";
           addAudit(ROLE_META[state.role].label.split(" ")[0], `Ocultó el reporte #${r.id} por infracción o duplicidad.`);
           showToast(`Reporte #${r.id} ocultado por moderación.`);
-          renderAll();
+          persistAndRender();
         };
         actionsEl.appendChild(hideBtn);
       }
@@ -288,7 +349,7 @@ function renderReports(list) {
         r.techNote = "Cuadrilla asignada en campo atendiendo la incidencia.";
         addAudit("Supervisor", `Cambió el reporte #${r.id} a 'En proceso'.`);
         showToast(`Reporte #${r.id} marcado En proceso.`);
-        renderAll();
+        persistAndRender();
       };
 
       const doneBtn = document.createElement("button");
@@ -299,7 +360,7 @@ function renderReports(list) {
         r.techNote = "Incidencia atendida y cerrada con fotografía verificable de solución.";
         addAudit("Supervisor", `Cerró el reporte #${r.id} como 'Resuelto' con evidencia.`);
         showToast(`Reporte #${r.id} marcado como Resuelto.`);
-        renderAll();
+        persistAndRender();
       };
 
       actionsEl.appendChild(progressBtn);
@@ -322,7 +383,7 @@ function renderReports(list) {
 }
 
 function renderAudit() {
-  els.auditLogList.innerHTML = state.auditLog.map((item) => `<li>${item}</li>`).join("");
+  els.auditLogList.innerHTML = state.auditLog.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
 }
 
 function renderAll() {
@@ -344,6 +405,7 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
 
 els.roleSelect.addEventListener("change", (e) => {
   state.role = e.target.value;
+  saveState();
   updateRoleUI();
 });
 
@@ -378,8 +440,23 @@ els.reportForm.addEventListener("submit", (e) => {
   addAudit(ROLE_META[state.role].label.split(" ")[0], `Publicó nuevo reporte #${newId}: "${newReport.title}".`);
   els.reportForm.reset();
   document.querySelector('.tab-btn[data-tab="dashboard"]').click();
-  showToast(`Reporte #${newId} publicado correctamente.`);
-  renderAll();
+  showToast(`Reporte #${newId} publicado y guardado localmente.`);
+  persistAndRender();
 });
 
+if (els.resetDemoBtn) {
+  els.resetDemoBtn.addEventListener("click", () => {
+    const fresh = createDefaultState();
+    state.role = fresh.role;
+    state.selectedId = null;
+    state.reports = fresh.reports;
+    state.auditLog = fresh.auditLog;
+    els.roleSelect.value = state.role;
+    saveState();
+    updateRoleUI();
+    showToast("Datos de demostración restablecidos.");
+  });
+}
+
+els.roleSelect.value = state.role;
 updateRoleUI();
