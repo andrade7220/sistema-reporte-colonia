@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeciRed — Prototipo Visual de Reporte Vecinal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">VR</div>
+        <div>
+          <h1>VeciRed</h1>
+          <p class="brand-sub">Sistema para reportar problemas en la colonia · Prototipo Visual</p>
+        </div>
+      </div>
+
+      <div class="role-switcher">
+        <label for="roleSelect">Simular rol social:</label>
+        <select id="roleSelect">
+          <option value="usuario">Usuario (Vecino / Comercio)</option>
+          <option value="moderador">Moderador (Comité de Convivencia)</option>
+          <option value="supervisor">Supervisor (Enlace Municipal)</option>
+          <option value="administrador">Administrador (Mesa Directiva)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <div class="role-banner" id="roleBanner">
+    <div class="container role-banner-inner">
+      <span class="role-pill" id="rolePill">Rol activo: Usuario</span>
+      <span id="roleSummary">Puede crear reportes con evidencia, confirmar incidencias existentes ("También me afecta") y consultar avances.</span>
+    </div>
+  </div>
+
+  <nav class="nav-tabs">
+    <div class="container nav-tabs-inner">
+      <button class="tab-btn active" data-tab="dashboard">Tablero y Mapa</button>
+      <button class="tab-btn" data-tab="reportar">+ Crear Reporte</button>
+      <button class="tab-btn" data-tab="normas">Normas, Roles e Impacto</button>
+      <button class="tab-btn" data-tab="transparencia">Transparencia y Bitácora</button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- TAB 1: DASHBOARD & MAP -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div class="dashboard-layout">
+        <!-- Interactive Neighborhood Map Sketch -->
+        <aside class="card map-card">
+          <div class="card-header">
+            <h2>Mapa Esquemático de la Colonia</h2>
+            <span class="badge">Col. Jardines del Valle</span>
+          </div>
+          <p class="muted small">Haz clic en un marcador para resaltar el reporte en el listado.</p>
+          <div class="map-canvas" id="mapCanvas" aria-label="Mapa esquemático de reportes vecinales">
+            <div class="street h1">Av. Reforma Norte</div>
+            <div class="street h2">Calle Las Flores</div>
+            <div class="street v1">Blvd. Central</div>
+            <div class="street v2">Calle Nogales</div>
+            <div class="park-zone">Parque Central</div>
+            <div class="school-zone">Escuela Primaria</div>
+            <!-- Pins injected by JS -->
+          </div>
+          <div class="map-legend">
+            <span><i class="dot dot-pending"></i> Recibido / En revisión</span>
+            <span><i class="dot dot-progress"></i> En proceso</span>
+            <span><i class="dot dot-done"></i> Resuelto</span>
+          </div>
+        </aside>
+
+        <!-- Reports Feed -->
+        <section class="feed-column">
+          <div class="card filters-card">
+            <div class="filters-row">
+              <div class="filter-group">
+                <label for="filterCategory">Categoría</label>
+                <select id="filterCategory">
+                  <option value="todas">Todas</option>
+                  <option value="Alumbrado">Alumbrado público</option>
+                  <option value="Baches">Baches y pavimento</option>
+                  <option value="Agua">Fuga de agua / drenaje</option>
+                  <option value="Basura">Basura y limpieza</option>
+                  <option value="Convivencia">Convivencia y áreas verdes</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="filterStatus">Estado</label>
+                <select id="filterStatus">
+                  <option value="todos">Todos</option>
+                  <option value="Recibido">Recibido</option>
+                  <option value="En revisión">En revisión</option>
+                  <option value="En proceso">En proceso</option>
+                  <option value="Resuelto">Resuelto</option>
+                  <option value="Oculto">Oculto (Moderación)</option>
+                </select>
+              </div>
+              <div class="filter-group grow">
+                <label for="filterSearch">Buscar calle o palabra</label>
+                <input type="text" id="filterSearch" placeholder="Ej. luminaria, Nogales, parque..." />
+              </div>
+            </div>
+          </div>
+
+          <div id="reportsList" class="reports-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 2: CREATE REPORT -->
+    <section id="tab-reportar" class="tab-panel">
+      <div class="card form-card">
+        <h2>Nuevo Reporte Ciudadano</h2>
+        <p class="muted">Describe el problema de forma objetiva. Antes de enviar, revisa si ya existe en el tablero para evitar duplicados.</p>
+
+        <form id="reportForm" class="report-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="repTitle">Título breve del problema *</label>
+              <input type="text" id="repTitle" required placeholder="Ej. Luminaria apagada frente al parque" maxlength="80" />
+            </div>
+            <div class="form-field">
+              <label for="repCategory">Categoría *</label>
+              <select id="repCategory" required>
+                <option value="Alumbrado">Alumbrado público</option>
+                <option value="Baches">Baches y pavimento</option>
+                <option value="Agua">Fuga de agua / drenaje</option>
+                <option value="Basura">Basura y limpieza</option>
+                <option value="Convivencia">Convivencia y áreas verdes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="repLocation">Calle y referencia dentro de la colonia *</label>
+              <input type="text" id="repLocation" required placeholder="Ej. Calle Las Flores esq. Blvd. Central" />
+            </div>
+            <div class="form-field">
+              <label for="repUrgency">Nivel de urgencia percibido</label>
+              <select id="repUrgency">
+                <option value="Baja">Baja (mantenimiento preventivo)</option>
+                <option value="Media" selected>Media (afecta tránsito o servicio)</option>
+                <option value="Alta">Alta (riesgo para peatones o familias)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="repDesc">Descripción clara y respetuosa *</label>
+            <textarea id="repDesc" rows="4" required placeholder="Describe qué ocurre y desde cuándo, sin mencionar datos personales ni acusar a vecinos."></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="repPhoto">Evidencia fotográfica (simulada en el boceto)</label>
+            <select id="repPhoto">
+              <option value="Foto adjunta: evidencia_calle.jpg">Adjuntar foto simulada de la incidencia</option>
+              <option value="Sin fotografía adjunta">Enviar sin fotografía (requerirá revisión)</option>
+            </select>
+          </div>
+
+          <label class="checkbox-rule">
+            <input type="checkbox" id="repAcceptRules" required />
+            <span>Confirmo que este reporte cumple las <strong>Normas de Uso de VeciRed</strong> (lenguaje respetuoso, sin datos personales de terceros y problema verídico).</span>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitReportBtn">Publicar Reporte</button>
+            <span class="small muted" id="roleReportHint"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: RULES, ROLES & SOCIAL IMPACT -->
+    <section id="tab-normas" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <h2>Normas de Uso (Institución Social)</h2>
+          <ol class="rules-list">
+            <li><strong>Respeto obligatorio:</strong> Cero insultos, amenazas o ataques personales. Se reportan hechos y fallas, no personas.</li>
+            <li><strong>Protección de privacidad:</strong> Prohibido publicar teléfonos privados, placas o rostros de menores sin autorización.</li>
+            <li><strong>Veracidad y evidencia:</strong> Todo reporte incluye ubicación dentro de la colonia, categoría y descripción objetiva.</li>
+            <li><strong>No duplicidad:</strong> Usar el botón <em>"También me afecta"</em> cuando el problema ya exista en el tablero.</li>
+            <li><strong>Uso exclusivo vecinal:</strong> Prohibido el spam comercial o la propaganda política.</li>
+            <li><strong>Sanciones graduales:</strong> Aviso educativo → ocultamiento → suspensión de 7 días → bloqueo revisable.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Grupos de Usuarios e Impacto Social</h2>
+          <div class="impact-box">
+            <h3>Grupos identificados</h3>
+            <ul>
+              <li><strong>Vecinos y residentes:</strong> Reportan incidencias sin confrontación directa.</li>
+              <li><strong>Comité vecinal:</strong> Modera, organiza prioridades y evita duplicados.</li>
+              <li><strong>Autoridades y cuadrillas:</strong> Atienden reportes verificados con evidencia.</li>
+              <li><strong>Comercios y escuelas:</strong> Cuidan zonas de alta afluencia comunitaria.</li>
+            </ul>
+          </div>
+          <div class="impact-box">
+            <h3>¿Cómo mejora la convivencia social?</h3>
+            <p>
+              Convierte reclamos desordenados en un proceso transparente y respetuoso. Al definir
+              normas claras y equilibrar responsabilidades entre cuatro roles sociales, reduce rumores,
+              fortalece la confianza en el comité y promueve la corresponsabilidad por la colonia.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <h2>Asignación de Roles y Permisos</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rol</th>
+                <th>Quién lo ejerce</th>
+                <th>Responsabilidad principal</th>
+                <th>Permisos clave en el prototipo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-user">Usuario</span></td>
+                <td>Vecinos, comercios, escuelas</td>
+                <td>Reportar problemas reales y confirmar incidencias</td>
+                <td>Crear reporte, votar "También me afecta", comentar con respeto</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-mod">Moderador</span></td>
+                <td>Comité de Convivencia</td>
+                <td>Cuidar el respeto a las normas y evitar duplicados</td>
+                <td>Aprobar, ocultar publicaciones infractoras, emitir avisos</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-sup">Supervisor</span></td>
+                <td>Enlace municipal / cuadrilla</td>
+                <td>Validar viabilidad técnica y documentar soluciones</td>
+                <td>Cambiar estado (Recibido → En proceso → Resuelto) y añadir nota técnica</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-adm">Administrador</span></td>
+                <td>Mesa Directiva / Soporte</td>
+                <td>Garantizar gobernanza, seguridad y auditoría</td>
+                <td>Gestionar categorías, revisar bitácora y resolver apelaciones</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TRANSPARENCY & AUDIT LOG -->
+    <section id="tab-transparencia" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Bitácora de Transparencia y Acciones</h2>
+          <span class="badge">Registro auditable</span>
+        </div>
+        <p class="muted">Cada cambio de estado, moderación o nuevo reporte queda registrado para garantizar rendición de cuentas en la colonia.</p>
+        <ul id="auditLogList" class="audit-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>VeciRed · Prototipo visual educativo para mejorar la convivencia social en la colonia · Listo para GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
