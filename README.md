@@ -4,7 +4,7 @@
 >
 > **Idea central:** ¿Cómo puede un sistema informático contribuir a mejorar las relaciones sociales?
 >
-> **Sustento teórico (Bloque 3):** Integra *Sociedad y grupos sociales* (Semana 15), *Instituciones sociales* (Semana 16) y *Roles sociales* (Semana 17), con proyección al cuidado del entorno comunitario (Semana 18).
+> **Enfoque sociológico:** Integra *Sociedad y grupos sociales*, *Instituciones sociales* y *Roles sociales*, con proyección al cuidado del entorno comunitario.
 
 **VeciRed** es una propuesta de plataforma digital vecinal diseñada para canalizar, organizar y dar seguimiento transparente a los problemas cotidianos de una colonia (luminarias fundidas, baches, fugas de agua, acumulación de basura, áreas verdes descuidadas y conflictos de convivencia), transformando la queja informal en colaboración comunitaria ordenada.
 
@@ -35,7 +35,7 @@ Desde la sociología, esta dinámica refleja una agrupación dispersa carente de
 
 ## 2. Identificación de los grupos de usuarios
 
-*(Tema integrado: Sociedad y grupos sociales — Semana 15: identificación de usuarios y necesidades)*
+*(Tema integrado: Sociedad y grupos sociales — identificación de usuarios y necesidades)*
 
 En **VeciRed**, los habitantes pasan de interactuar como una simple aglomeración de mensajes aislados a conformar una **comunidad virtual** y un **grupo secundario y formal**, organizado en torno a objetivos comunes, cooperación y normas compartidas:
 
@@ -50,7 +50,7 @@ En **VeciRed**, los habitantes pasan de interactuar como una simple aglomeració
 
 ## 3. Definición de normas de uso
 
-*(Tema integrado: Instituciones sociales — Semana 16: establecimiento de normas y mecanismos de organización)*
+*(Tema integrado: Instituciones sociales — establecimiento de normas y mecanismos de organización)*
 
 Para que la plataforma funcione adecuadamente, es clave distinguir entre:
 - **Institución social:** El **Reglamento de Convivencia VeciRed**, es decir, el conjunto estable de **normas formales** (reglas explícitas de uso y sanciones) y **normas informales** (respeto mutuo, colaboración y cortesía digital) que regulan la conducta colectiva y cumplen funciones de **regulación social, integración social y resolución de conflictos**.
@@ -73,7 +73,7 @@ Todo usuario debe aceptar las **7 normas del Reglamento de Convivencia VeciRed**
 
 ## 4. Asignación de roles y permisos
 
-*(Tema integrado: Roles sociales — Semana 17: asignación de responsabilidades y permisos de los usuarios)*
+*(Tema integrado: Roles sociales — asignación de responsabilidades y permisos de los usuarios)*
 
 En la plataforma se diferencia el **estatus social** (la posición que ocupa la persona en la colonia: residente, representante vecinal, enlace técnico o directivo) del **rol social** (el conjunto de comportamientos, derechos, deberes y expectativas asociados a esa posición). Estos roles son **adquiridos y formales**, combinan funciones **expresivas** (cuidar la cohesión y el respeto) e **instrumentales** (organizar tareas y resolver fallas), e integran roles propios de la **era digital**:
 
@@ -106,9 +106,9 @@ En la plataforma se diferencia el **estatus social** (la posición que ocupa la 
 
 La plataforma **VeciRed** responde a la pregunta central *"¿Cómo puede un sistema informático contribuir a mejorar las relaciones sociales?"* al transformar la comunicación vecinal en tres dimensiones clave:
 
-1. **Del conflicto interpersonal a la colaboración estructurada (Semana 15):** Al sustituir reclamos impulsivos en chats informales por una **comunidad virtual** organizada como **grupo formal y secundario** con formularios objetivos centrados en el problema, se reducen los malentendidos, los ataques personales y la polarización entre vecinos.
-2. **Institucionalización de reglas justas y roles equilibrados (Semanas 16 y 17):** La creación de un reglamento explícito (*institución social*) junto con la separación entre *Usuario* (ciudadano digital), *Moderador* (moderador de comunidad virtual), *Supervisor* y *Administrador* evita que una sola persona concentre poder arbitrario, fortalece la **integración social** y permite la **resolución pacífica de conflictos**.
-3. **Transparencia, legitimidad y cuidado del entorno (Semanas 16 y 18):** Cuando los habitantes ven que su reporte es tomado en cuenta, recibe prioridad por respaldo comunitario y cierra con evidencia real, crece la legitimidad del comité y de las autoridades, además de impulsar la corresponsabilidad en la **gestión de desechos** y el cuidado de parques y áreas verdes de la colonia.
+1. **Del conflicto interpersonal a la colaboración estructurada:** Al sustituir reclamos impulsivos en chats informales por una **comunidad virtual** organizada como **grupo formal y secundario** con formularios objetivos centrados en el problema, se reducen los malentendidos, los ataques personales y la polarización entre vecinos.
+2. **Institucionalización de reglas justas y roles equilibrados:** La creación de un reglamento explícito (*institución social*) junto con la separación entre *Usuario* (ciudadano digital), *Moderador* (moderador de comunidad virtual), *Supervisor* y *Administrador* evita que una sola persona concentre poder arbitrario, fortalece la **integración social** y permite la **resolución pacífica de conflictos**.
+3. **Transparencia, legitimidad y cuidado del entorno:** Cuando los habitantes ven que su reporte es tomado en cuenta, recibe prioridad por respaldo comunitario y cierra con evidencia real, crece la legitimidad del comité y de las autoridades, además de impulsar la corresponsabilidad en la **gestión de desechos** y el cuidado de parques y áreas verdes de la colonia.
 
 ---
 

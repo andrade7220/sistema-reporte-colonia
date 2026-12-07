@@ -1,6 +1,6 @@
 # 2. Normas de Uso y Asignación de Roles Sociales
 
-## Normas de uso (Instituciones sociales — Semana 16)
+## Normas de uso (Instituciones sociales)
 
 En sociología, una **institución social** es un conjunto relativamente estable de normas, valores y prácticas que regulan la vida colectiva, mientras que una **organización social** es la agrupación concreta de personas (el Comité Vecinal y las cuadrillas municipales) encargada de operar para alcanzar objetivos.
 
@@ -19,7 +19,7 @@ En **VeciRed**, el Reglamento de Convivencia actúa como institución social dig
 
 ---
 
-## Matriz de asignación de roles (Roles sociales — Semana 17)
+## Matriz de asignación de roles (Roles sociales)
 
 La plataforma distingue entre el **estatus social** (la posición de la persona dentro de la comunidad) y el **rol social** (los comportamientos, derechos y deberes asociados a dicha posición). Cada perfil corresponde a un **rol formal y adquirido**, combina funciones **expresivas** (cuidar el respeto y la cohesión) e **instrumentales** (atender y resolver problemas), e incorpora roles de la **era digital**:
 - **Usuario → Ciudadano digital:** ejerce derechos de participación y asume responsabilidades de convivencia digital.

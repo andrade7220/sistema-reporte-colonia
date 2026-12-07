@@ -10,7 +10,7 @@ Sin embargo, el problema no radica únicamente en la falla física, sino en **c�
 - Se generan reportes repetidos sin coordinación, lo que frustra tanto al comité vecinal como al personal encargado de dar mantenimiento.
 - La ausencia de un historial público alimenta rumores y desconfianza sobre el uso de recursos o la atención real de los problemas.
 
-## Mapa de grupos de usuarios (Sociedad y grupos sociales — Semana 15)
+## Mapa de grupos de usuarios (Sociedad y grupos sociales)
 
 Desde la sociología, una **sociedad** requiere organización, normas y objetivos compartidos. VeciRed transforma la comunicación dispersa en una **comunidad virtual** estructurada como **grupo secundario y formal**, integrado por cuatro grupos de usuarios con necesidades diferenciadas:
 
