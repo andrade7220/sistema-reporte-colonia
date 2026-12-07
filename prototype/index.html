@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VeciRed — Prototipo Visual de Reporte Vecinal</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <header class="topbar">
@@ -40,7 +40,7 @@
     <div class="container nav-tabs-inner">
       <button class="tab-btn active" data-tab="dashboard">Tablero y Mapa</button>
       <button class="tab-btn" data-tab="reportar">+ Crear Reporte</button>
-      <button class="tab-btn" data-tab="normas">Normas, Roles e Impacto</button>
+      <button class="tab-btn" data-tab="normas">Problema, Normas y Roles</button>
       <button class="tab-btn" data-tab="transparencia">Transparencia y Bitácora</button>
     </div>
   </nav>
@@ -177,79 +177,114 @@
       </div>
     </section>
 
-    <!-- TAB 3: RULES, ROLES & SOCIAL IMPACT -->
+    <!-- TAB 3: PROBLEM, GROUPS, RULES, ROLES & SOCIAL IMPACT -->
     <section id="tab-normas" class="tab-panel">
+      <div class="card mb-16">
+        <div class="card-header">
+          <h2>1. Descripción del Problema Social e Idea Central</h2>
+          <span class="badge">Bloque 3 · Semanas 15–17</span>
+        </div>
+        <p>
+          <strong>¿Cómo puede un sistema informático contribuir a mejorar las relaciones sociales?</strong>
+          En muchas colonias, problemas cotidianos (alumbrado dañado, baches, fugas de agua, acumulación de basura o conflictos vecinales) se comunican en chats informales sin orden ni reglas, convirtiendo una necesidad colectiva en desgaste interpersonal.
+        </p>
+        <div class="three-col mt-12">
+          <div class="impact-box">
+            <h3>Pérdida de información</h3>
+            <p class="small">Los avisos se pierden entre mensajes cotidianos sin ubicación exacta, categoría ni historial verificable.</p>
+          </div>
+          <div class="impact-box">
+            <h3>Conflictos entre vecinos</h3>
+            <p class="small">Las quejas sin mediación ni normas derivan en acusaciones directas, rumores y polarización comunitaria.</p>
+          </div>
+          <div class="impact-box">
+            <h3>Desconfianza institucional</h3>
+            <p class="small">Sin seguimiento visible, la comunidad desconoce si el comité o las autoridades atienden las solicitudes.</p>
+          </div>
+        </div>
+      </div>
+
       <div class="two-col">
         <div class="card">
-          <h2>Normas de Uso (Institución Social)</h2>
+          <h2>3. Normas de Uso (Institución Social · Semana 16)</h2>
+          <div class="theory-note">
+            <strong>Institución vs. Organización social:</strong> El <em>Reglamento VeciRed</em> funciona como <strong>institución social</strong> (normas formales e informales para la regulación, integración y resolución de conflictos), mientras que el <em>Comité Vecinal</em> y las <em>cuadrillas municipales</em> son las <strong>organizaciones sociales</strong> que lo operan.
+          </div>
           <ol class="rules-list">
             <li><strong>Respeto obligatorio:</strong> Cero insultos, amenazas o ataques personales. Se reportan hechos y fallas, no personas.</li>
             <li><strong>Protección de privacidad:</strong> Prohibido publicar teléfonos privados, placas o rostros de menores sin autorización.</li>
             <li><strong>Veracidad y evidencia:</strong> Todo reporte incluye ubicación dentro de la colonia, categoría y descripción objetiva.</li>
-            <li><strong>No duplicidad:</strong> Usar el botón <em>"También me afecta"</em> cuando el problema ya exista en el tablero.</li>
+            <li><strong>No duplicidad (control social informal):</strong> Usar el botón <em>"También me afecta"</em> cuando el problema ya exista en el tablero.</li>
             <li><strong>Uso exclusivo vecinal:</strong> Prohibido el spam comercial o la propaganda política.</li>
-            <li><strong>Sanciones graduales:</strong> Aviso educativo → ocultamiento → suspensión de 7 días → bloqueo revisable.</li>
+            <li><strong>Sanciones graduales (control social formal):</strong> Aviso preventivo → ocultamiento → suspensión de 7 días → bloqueo revisable.</li>
+            <li><strong>Cierre verificable:</strong> Ningún reporte pasa a <em>Resuelto</em> sin nota técnica y evidencia publicada por el Supervisor.</li>
           </ol>
         </div>
 
         <div class="card">
-          <h2>Grupos de Usuarios e Impacto Social</h2>
+          <h2>2. Grupos de Usuarios (Semana 15) y 6. Impacto Social</h2>
+          <div class="theory-note">
+            <strong>Grupo formal y comunidad virtual:</strong> VeciRed organiza a vecinos dispersos en una <strong>comunidad virtual</strong> y <strong>grupo secundario formal</strong> con metas compartidas y cooperación.
+          </div>
           <div class="impact-box">
-            <h3>Grupos identificados</h3>
+            <h3>Grupos identificados y sus necesidades</h3>
             <ul>
-              <li><strong>Vecinos y residentes:</strong> Reportan incidencias sin confrontación directa.</li>
-              <li><strong>Comité vecinal:</strong> Modera, organiza prioridades y evita duplicados.</li>
-              <li><strong>Autoridades y cuadrillas:</strong> Atienden reportes verificados con evidencia.</li>
-              <li><strong>Comercios y escuelas:</strong> Cuidan zonas de alta afluencia comunitaria.</li>
+              <li><strong>Vecinos y residentes:</strong> Necesitan reportar fallas sin confrontación directa y ver avances reales.</li>
+              <li><strong>Comité vecinal / Mesa directiva (ADESCO):</strong> Necesita centralizar incidencias, moderar con respeto y priorizar con datos.</li>
+              <li><strong>Autoridades y cuadrillas (Alcaldía):</strong> Necesitan reportes validados con ubicación y foto para optimizar la atención.</li>
+              <li><strong>Comercios y escuelas locales:</strong> Necesitan entornos seguros, iluminados y limpios en horarios de afluencia.</li>
             </ul>
           </div>
           <div class="impact-box">
             <h3>¿Cómo mejora la convivencia social?</h3>
             <p>
-              Convierte reclamos desordenados en un proceso transparente y respetuoso. Al definir
-              normas claras y equilibrar responsabilidades entre cuatro roles sociales, reduce rumores,
-              fortalece la confianza en el comité y promueve la corresponsabilidad por la colonia.
+              Convierte reclamos desordenados en colaboración estructurada: establece reglas justas (<strong>institución social</strong>),
+              equilibra responsabilidades entre cuatro <strong>roles sociales</strong> (incluidos <em>Ciudadano digital</em> y <em>Moderador de comunidad virtual</em>),
+              reduce rumores, fortalece la confianza comunitaria e impulsa el cuidado del entorno y la <strong>gestión de desechos</strong> (Semana 18).
             </p>
           </div>
         </div>
       </div>
 
       <div class="card mt-16">
-        <h2>Asignación de Roles y Permisos</h2>
+        <h2>4. Asignación de Roles y Permisos (Roles Sociales · Semana 17)</h2>
+        <p class="muted small">
+          Diferencia el <strong>estatus social</strong> (posición en la colonia) del <strong>rol social</strong> (derechos, deberes y expectativas). Integra roles <strong>formales</strong>, <strong>expresivos</strong> (cohesión y mediación) e <strong>instrumentales</strong> (gestión operativa), además de roles propios de la era digital.
+        </p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Rol</th>
-                <th>Quién lo ejerce</th>
+                <th>Rol y tipo digital</th>
+                <th>Quién lo ejerce (Estatus)</th>
                 <th>Responsabilidad principal</th>
-                <th>Permisos clave en el prototipo</th>
+                <th>Permisos interactivos en el prototipo</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><span class="badge badge-user">Usuario</span></td>
+                <td><span class="badge badge-user">Usuario</span><br /><span class="small muted">Ciudadano digital</span></td>
                 <td>Vecinos, comercios, escuelas</td>
-                <td>Reportar problemas reales y confirmar incidencias</td>
-                <td>Crear reporte, votar "También me afecta", comentar con respeto</td>
+                <td>Reportar problemas reales y confirmar incidencias con respeto</td>
+                <td>Crear reporte con evidencia, votar "También me afecta", filtrar mapa y consultar bitácora</td>
               </tr>
               <tr>
-                <td><span class="badge badge-mod">Moderador</span></td>
+                <td><span class="badge badge-mod">Moderador</span><br /><span class="small muted">Moderador virtual</span></td>
                 <td>Comité de Convivencia</td>
-                <td>Cuidar el respeto a las normas y evitar duplicados</td>
-                <td>Aprobar, ocultar publicaciones infractoras, emitir avisos</td>
+                <td>Vigilar normas de uso, mediar y evitar duplicidad</td>
+                <td>Validar normas (En revisión), emitir aviso preventivo, ocultar o restaurar reportes y usar "También me afecta"</td>
               </tr>
               <tr>
-                <td><span class="badge badge-sup">Supervisor</span></td>
+                <td><span class="badge badge-sup">Supervisor</span><br /><span class="small muted">Rol instrumental</span></td>
                 <td>Enlace municipal / cuadrilla</td>
                 <td>Validar viabilidad técnica y documentar soluciones</td>
-                <td>Cambiar estado (Recibido → En proceso → Resuelto) y añadir nota técnica</td>
+                <td>Cambiar estado (En proceso → Resuelto) con nota técnica y evidencia verificable de cierre</td>
               </tr>
               <tr>
-                <td><span class="badge badge-adm">Administrador</span></td>
+                <td><span class="badge badge-adm">Administrador</span><br /><span class="small muted">Gobernanza y auditoría</span></td>
                 <td>Mesa Directiva / Soporte</td>
-                <td>Garantizar gobernanza, seguridad y auditoría</td>
-                <td>Gestionar categorías, revisar bitácora y resolver apelaciones</td>
+                <td>Garantizar gobernanza, transparencia y auditoría</td>
+                <td>Auditar historial, resolver apelaciones en bitácora, validar/ocultar en respaldo y crear reportes</td>
               </tr>
             </tbody>
           </table>
@@ -281,6 +316,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

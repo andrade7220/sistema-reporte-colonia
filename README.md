@@ -3,6 +3,8 @@
 > **Actividad 3. Creación de un prototipo de plataforma para mejorar la convivencia social**
 >
 > **Idea central:** ¿Cómo puede un sistema informático contribuir a mejorar las relaciones sociales?
+>
+> **Sustento teórico (Bloque 3):** Integra *Sociedad y grupos sociales* (Semana 15), *Instituciones sociales* (Semana 16) y *Roles sociales* (Semana 17), con proyección al cuidado del entorno comunitario (Semana 18).
 
 **VeciRed** es una propuesta de plataforma digital vecinal diseñada para canalizar, organizar y dar seguimiento transparente a los problemas cotidianos de una colonia (luminarias fundidas, baches, fugas de agua, acumulación de basura, áreas verdes descuidadas y conflictos de convivencia), transformando la queja informal en colaboración comunitaria ordenada.
 
@@ -22,40 +24,46 @@
 
 ## 1. Descripción del problema social
 
-En muchas colonias y fraccionamientos, los problemas que afectan el entorno común —como alumbrado público deficiente, fugas de agua, baches, tiraderos clandestinos, parques en mal estado o conflictos por ruido y estacionamiento— suelen comunicarse de forma desordenada mediante grupos informales de mensajería instantánea, redes sociales o comentarios aislados.
+En muchas colonias y comunidades urbanas, los problemas que afectan el entorno común —como alumbrado público deficiente, fugas de agua, baches, acumulación de desechos, parques en mal estado o conflictos por ruido y estacionamiento— suelen comunicarse de forma desordenada mediante grupos informales de mensajería instantánea, redes sociales o comentarios aislados.
 
-Esta falta de un canal estructurado genera tres problemáticas sociales concretas:
+Desde la sociología, esta dinámica refleja una agrupación dispersa carente de estructura formal, normas claras y asignación de responsabilidades, lo que genera tres problemáticas sociales concretas:
 - **Pérdida y duplicidad de información:** Los avisos importantes se pierden entre conversaciones cotidianas, sin ubicación precisa, categoría ni historial.
-- **Conflictos interpersonales y desgaste vecinal:** Las quejas sin mediación suelen escalar en discusiones personales, acusaciones directas o rumores que fragmentan la relación entre vecinos.
+- **Conflictos interpersonales y desgaste vecinal:** Las quejas sin mediación suelen escalar en discusiones personales, acusaciones directas o rumores que debilitan la cohesión entre vecinos.
 - **Desconfianza hacia el comité vecinal y las autoridades:** Al no existir visibilidad sobre qué reportes ya fueron recibidos, cuáles están en trámite y cuáles fueron resueltos, la comunidad percibe indiferencia o falta de transparencia.
 
 ---
 
 ## 2. Identificación de los grupos de usuarios
 
-*(Tema integrado: Sociedad y grupos sociales — identificación de usuarios y necesidades)*
+*(Tema integrado: Sociedad y grupos sociales — Semana 15: identificación de usuarios y necesidades)*
+
+En **VeciRed**, los habitantes pasan de interactuar como una simple aglomeración de mensajes aislados a conformar una **comunidad virtual** y un **grupo secundario y formal**, organizado en torno a objetivos comunes, cooperación y normas compartidas:
 
 | Grupo de usuarios | Quiénes lo integran | Necesidades principales |
 | :--- | :--- | :--- |
 | **Vecinos y residentes** | Familias, jóvenes, adultos mayores y personas arrendatarias que habitan en la colonia. | Contar con un medio sencillo, accesible y seguro para reportar fallas sin exponerse a confrontaciones directas y consultar el avance real de las soluciones. |
-| **Comité vecinal / Mesa directiva** | Representantes comunitarios elegidos por la colonia para coordinar mejoras. | Centralizar incidencias, evitar reportes repetidos, establecer prioridades objetivas y mantener un ambiente de respeto en la comunicación vecinal. |
-| **Autoridades municipales y cuadrillas** | Personal de servicios públicos (alumbrado, agua potable, obras, limpia, seguridad o ecología). | Recibir reportes validados con dirección o punto exacto, fotografía, categoría y nivel de urgencia para optimizar rutas de atención y evidenciar su trabajo. |
-| **Comercios locales y planteles escolares** | Tiendas, negocios de barrio, escuelas y centros comunitarios dentro de la colonia. | Alertar sobre afectaciones en zonas de alta afluencia peatonal o escolar y coordinarse con la comunidad en jornadas de mejora. |
+| **Comité vecinal / Mesa directiva (o ADESCO)** | Representantes comunitarios elegidos por la colonia para coordinar mejoras. | Centralizar incidencias, evitar reportes repetidos, establecer prioridades objetivas y mantener un ambiente de respeto en la comunicación vecinal. |
+| **Autoridades municipales y cuadrillas** | Personal técnico de la alcaldía o servicios públicos (alumbrado, agua potable, obras, limpieza y áreas verdes). | Recibir reportes validados con dirección o punto exacto, fotografía, categoría y nivel de urgencia para optimizar rutas de atención y evidenciar su trabajo. |
+| **Comercios locales y planteles escolares** | Tiendas, negocios de barrio, escuelas y centros comunitarios dentro de la colonia. | Alertar sobre afectaciones en zonas de alta afluencia peatonal o escolar y coordinarse con la comunidad en jornadas de mejora y cuidado del entorno. |
 
 ---
 
 ## 3. Definición de normas de uso
 
-*(Tema integrado: Instituciones sociales — establecimiento de normas y mecanismos de organización)*
+*(Tema integrado: Instituciones sociales — Semana 16: establecimiento de normas y mecanismos de organización)*
 
-Para que la plataforma funcione como una institución digital que ordena la participación vecinal, todo usuario debe aceptar el **Reglamento de Convivencia VeciRed**:
+Para que la plataforma funcione adecuadamente, es clave distinguir entre:
+- **Institución social:** El **Reglamento de Convivencia VeciRed**, es decir, el conjunto estable de **normas formales** (reglas explícitas de uso y sanciones) y **normas informales** (respeto mutuo, colaboración y cortesía digital) que regulan la conducta colectiva y cumplen funciones de **regulación social, integración social y resolución de conflictos**.
+- **Organización social:** Las agrupaciones concretas encargadas de operar y hacer cumplir estas reglas (el **Comité vecinal / Mesa directiva** y las **cuadrillas o enlace municipal**).
+
+Todo usuario debe aceptar las **7 normas del Reglamento de Convivencia VeciRed**:
 
 1. **Respeto y lenguaje constructivo:** Quedan prohibidos los insultos, las descalificaciones personales, las amenazas, el acoso o cualquier expresión discriminatoria. Se reportan **situaciones y hechos**, no se ataca a personas.
 2. **Protección de la privacidad y datos personales:** No se permite publicar teléfonos privados, nombres sin autorización, placas vehiculares en denuncias no verificadas ni fotografías donde aparezcan rostros de menores de edad o interiores de domicilios particulares.
 3. **Veracidad y evidencia mínima:** Cada reporte debe incluir una descripción objetiva, ubicación aproximada (calle y referencias dentro de la colonia), categoría correcta y, preferentemente, una fotografía real y reciente.
-4. **No duplicidad y voto solidario:** Antes de crear un reporte nuevo, el usuario debe verificar si el problema ya fue publicado en el mapa/lista para sumarse con el botón **"También me afecta"** en lugar de saturar la plataforma.
+4. **No duplicidad y voto solidario (control social informal):** Antes de crear un reporte nuevo, el usuario debe verificar si el problema ya fue publicado en el mapa/lista para sumarse con el botón **"También me afecta"** en lugar de saturar la plataforma.
 5. **Uso estrictamente comunitario:** Se prohíbe el spam, la publicidad comercial no autorizada, la venta de productos y la propaganda político-partidista.
-6. **Sanciones graduales y derecho de réplica:**
+6. **Sanciones graduales y derecho de réplica (control social formal):**
    - *Falta leve:* Advertencia educativa del moderador y solicitud de edición.
    - *Reincidencia:* Ocultamiento de publicación y suspensión temporal (7 días).
    - *Falta grave (acoso, amenazas o difusión de datos sensibles):* Suspensión definitiva revisable por el Administrador.
@@ -65,14 +73,16 @@ Para que la plataforma funcione como una institución digital que ordena la part
 
 ## 4. Asignación de roles y permisos
 
-*(Tema integrado: Roles sociales — asignación de responsabilidades y permisos de los usuarios)*
+*(Tema integrado: Roles sociales — Semana 17: asignación de responsabilidades y permisos de los usuarios)*
 
-| Rol | Quién lo ejerce | Responsabilidades principales | Permisos en la plataforma | Restricciones |
+En la plataforma se diferencia el **estatus social** (la posición que ocupa la persona en la colonia: residente, representante vecinal, enlace técnico o directivo) del **rol social** (el conjunto de comportamientos, derechos, deberes y expectativas asociados a esa posición). Estos roles son **adquiridos y formales**, combinan funciones **expresivas** (cuidar la cohesión y el respeto) e **instrumentales** (organizar tareas y resolver fallas), e integran roles propios de la **era digital**:
+
+| Rol y equivalente digital | Quién lo ejerce (Estatus) | Responsabilidades principales | Permisos en el sistema y prototipo | Restricciones |
 | :--- | :--- | :--- | :--- | :--- |
-| **Usuario** | Vecinos, residentes, comercios y escuelas verificadas de la colonia. | Detectar problemas reales, redactar reportes claros, confirmar incidencias existentes y dar seguimiento respetuoso. | Crear reportes, adjuntar fotos, usar "También me afecta", comentar, consultar historial y reportar contenido indebido. | No puede editar o borrar reportes de terceros, cambiar estados oficiales ni suspender usuarios. |
-| **Moderador** | Integrantes del Comité de Convivencia Vecinal. | Velar por el cumplimiento de las normas de uso, prevenir conflictos verbales y mantener ordenada la información. | Aprobar o pausar reportes que incumplan normas, fusionar reportes duplicados, ocultar comentarios ofensivos, emitir advertencias y suspender temporalmente. | No modifica categorías globales, no asigna cuadrillas ni altera bitácoras de auditoría. |
-| **Supervisor** | Enlace municipal, jefe de cuadrilla o coordinador operativo. | Evaluar la viabilidad técnica de cada reporte, programar la atención y documentar la solución real. | Cambiar el estado (`Recibido` → `En revisión` → `En proceso` → `Resuelto`), asignar nivel de prioridad, añadir notas técnicas y subir foto de cierre. | No modera debates vecinales ni administra cuentas o permisos de otros roles. |
-| **Administrador** | Responsable técnico de la plataforma y presidencia del Comité Vecinal. | Garantizar la operación, transparencia, seguridad y gobernanza general del sistema. | Configurar zonas/categorías de la colonia, asignar o revocar roles de Moderador y Supervisor, actualizar normas oficiales, consultar auditoría y resolver apelaciones. | Sus acciones quedan registradas en una bitácora visible para mantener rendición de cuentas. |
+| **Usuario** *(Ciudadano digital)* | Vecinos, residentes, comercios y escuelas de la colonia. | Ejercer derechos y deberes de convivencia digital: detectar fallas reales, redactar reportes objetivos y confirmar incidencias. | Crear reportes con evidencia, usar **"También me afecta"**, filtrar mapa/tablero y consultar historial y bitácora. | No puede editar o borrar reportes de terceros, cambiar estados oficiales ni suspender usuarios. |
+| **Moderador** *(Moderador de comunidades virtuales)* | Integrantes del Comité de Convivencia Vecinal. | Regular la participación y convivencia digital, prevenir conflictos verbales y evitar duplicidad de información. | Validar normas (`En revisión`), ocultar reportes infractores o duplicados, emitir avisos preventivos en bitácora y restaurar publicaciones. | No marca soluciones técnicas como resueltas ni altera la gobernanza general del sistema. |
+| **Supervisor** *(Rol instrumental operativo)* | Enlace municipal / alcaldía o jefe de cuadrilla. | Evaluar viabilidad técnica, programar atención en campo y documentar el cierre verificable de cada solución. | Cambiar estado oficial (`En proceso` → `Resuelto`) con nota técnica y evidencia de cierre; consultar apoyos vecinales. | No modera debates vecinales, no oculta denuncias ciudadanas ni administra cuentas. |
+| **Administrador** *(Gobernanza y auditoría)* | Mesa Directiva y soporte técnico del sistema. | Garantizar la operación, transparencia, seguridad, rendición de cuentas y revisión de apelaciones. | Supervisar bitácora auditable, validar o restaurar reportes en respaldo, registrar resolución de apelaciones y gestionar configuración. | Sus acciones quedan registradas de forma visible en la bitácora para mantener legitimidad social. |
 
 ---
 
@@ -96,9 +106,9 @@ Para que la plataforma funcione como una institución digital que ordena la part
 
 La plataforma **VeciRed** responde a la pregunta central *"¿Cómo puede un sistema informático contribuir a mejorar las relaciones sociales?"* al transformar la comunicación vecinal en tres dimensiones clave:
 
-1. **Del conflicto interpersonal a la colaboración estructurada:** Al sustituir reclamos impulsivos en chats por formularios objetivos centrados en el problema y regidos por normas claras, se reducen los malentendidos, los ataques personales y la polarización entre vecinos.
-2. **Institucionalización de reglas justas y roles equilibrados:** La separación explícita entre *Usuario*, *Moderador*, *Supervisor* y *Administrador* evita que una sola persona concentre poder arbitrario, promueve la corresponsabilidad y enseña organización cívica basada en acuerdos compartidos.
-3. **Transparencia que construye confianza comunitaria:** Cuando los habitantes ven que su reporte es tomado en cuenta, recibe prioridad, avanza de estado y cierra con evidencia real, se fortalece el sentido de pertenencia, el cuidado colectivo de los espacios públicos y la cooperación con las autoridades locales.
+1. **Del conflicto interpersonal a la colaboración estructurada (Semana 15):** Al sustituir reclamos impulsivos en chats informales por una **comunidad virtual** organizada como **grupo formal y secundario** con formularios objetivos centrados en el problema, se reducen los malentendidos, los ataques personales y la polarización entre vecinos.
+2. **Institucionalización de reglas justas y roles equilibrados (Semanas 16 y 17):** La creación de un reglamento explícito (*institución social*) junto con la separación entre *Usuario* (ciudadano digital), *Moderador* (moderador de comunidad virtual), *Supervisor* y *Administrador* evita que una sola persona concentre poder arbitrario, fortalece la **integración social** y permite la **resolución pacífica de conflictos**.
+3. **Transparencia, legitimidad y cuidado del entorno (Semanas 16 y 18):** Cuando los habitantes ven que su reporte es tomado en cuenta, recibe prioridad por respaldo comunitario y cierra con evidencia real, crece la legitimidad del comité y de las autoridades, además de impulsar la corresponsabilidad en la **gestión de desechos** y el cuidado de parques y áreas verdes de la colonia.
 
 ---
 

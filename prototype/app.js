@@ -1,23 +1,23 @@
 const ROLE_META = {
   usuario: {
-    label: "Usuario (Vecino / Comercio)",
+    label: "Usuario (Ciudadano digital · Vecino / Comercio)",
     summary:
-      "Puede crear reportes con evidencia, confirmar incidencias existentes (\"También me afecta\") y consultar avances."
+      "Rol de ciudadano digital: crea reportes objetivos con evidencia, confirma incidencias (\"También me afecta\") y da seguimiento."
   },
   moderador: {
-    label: "Moderador (Comité de Convivencia)",
+    label: "Moderador (Comunidad virtual · Comité de Convivencia)",
     summary:
-      "Vigila el cumplimiento de las normas de uso: aprueba, oculta reportes ofensivos o duplicados y emite avisos."
+      "Moderador de comunidad virtual: valida normas de uso, emite avisos preventivos y oculta reportes ofensivos o duplicados."
   },
   supervisor: {
     label: "Supervisor (Enlace Municipal / Cuadrilla)",
     summary:
-      "Valida la atención técnica, actualiza el estado oficial (Recibido → En revisión → En proceso → Resuelto) y documenta cierres."
+      "Rol instrumental operativo: atiende en campo, actualiza el estado (En proceso → Resuelto) y documenta cierres verificables."
   },
   administrador: {
-    label: "Administrador (Mesa Directiva)",
+    label: "Administrador (Mesa Directiva / Gobernanza)",
     summary:
-      "Supervisa la gobernanza general, revisa la bitácora auditable, resuelve apelaciones y habilita acciones de respaldo."
+      "Garantiza la gobernanza y rendición de cuentas: audita la bitácora, resuelve apelaciones y respalda la moderación."
   }
 };
 
@@ -181,7 +181,7 @@ function showToast(msg) {
 }
 
 function addAudit(actorRole, text) {
-  const now = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+  const now = new Date().toLocaleTimeString("es-SV", { hour: "2-digit", minute: "2-digit" });
   state.auditLog.unshift(`${now} · [${actorRole}] ${text}`);
   saveState();
   renderAudit();
@@ -324,6 +324,17 @@ function renderReports(list) {
         persistAndRender();
       };
       actionsEl.appendChild(approveBtn);
+
+      const warnBtn = document.createElement("button");
+      warnBtn.className = "btn";
+      warnBtn.textContent = "Emitir aviso preventivo";
+      warnBtn.onclick = () => {
+        r.techNote = "Aviso preventivo (Nivel 1): se solicitó mantener lenguaje objetivo y respetar normas de convivencia.";
+        addAudit(ROLE_META[state.role].label.split(" ")[0], `Emitió aviso educativo preventivo en el reporte #${r.id}.`);
+        showToast(`Aviso preventivo registrado en reporte #${r.id}.`);
+        persistAndRender();
+      };
+      actionsEl.appendChild(warnBtn);
 
       if (r.status !== "Oculto") {
         const hideBtn = document.createElement("button");
